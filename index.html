@@ -413,8 +413,8 @@
           </div>
 
           <!-- Identitas Non-Sensitif Pemesan -->
-          <div class="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-            <div class="min-w-0">
+          <div class="mt-3.5 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span id="buyer-id" class="px-2 py-0.5 rounded bg-bronze/15 border border-bronze/35 font-mono text-xs font-bold text-bone">JT-01</span>
                 <span id="buyer-wilayah" class="text-xs text-mutedStone">Jawa Timur</span>
@@ -427,9 +427,9 @@
               </p>
             </div>
 
-            <div class="sm:text-right px-4 py-2.5 rounded-xl bg-void border border-bronzeBorder shrink-0">
-              <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">Pesanan Baju PO</p>
-              <p id="buyer-ukuran" class="mt-0.5 font-mono text-lg sm:text-xl font-bold text-bone tracking-wider">XL Pendek</p>
+            <div class="sm:text-right px-4 py-3 rounded-xl bg-void border border-bronzeBorder shrink-0 sm:min-w-[210px] sm:max-w-[270px]">
+              <p id="buyer-order-label" class="font-mono text-[10px] uppercase tracking-[0.2em] text-bronze">Ukuran Baju PO</p>
+              <div id="buyer-ukuran" class="mt-1 font-mono text-lg sm:text-xl font-bold text-bone tracking-wider">XL Pendek</div>
             </div>
           </div>
 
@@ -456,31 +456,6 @@
               <p class="text-xs sm:text-sm text-mutedStone">
                 Lengkapi data di bawah ini untuk lanjut ke tahap pembayaran.
               </p>
-            </div>
-          </div>
-
-          <!-- Banner Khusus Gabung Paket untuk LJ-06 & LJ-07 (Adit & Bojone Adit) -->
-          <div id="couple-merge-banner" class="hidden mb-5 rounded-xl bg-[#1D150D] border border-amberGold/45 p-4">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-amberGold/15 border border-amberGold/35 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                </svg>
-              </div>
-              <div class="flex-1">
-                <p class="font-mono text-[10px] tracking-[0.18em] uppercase text-amberGold font-bold">
-                  Opsi Gabung Pengiriman Pasangan
-                </p>
-                <p class="mt-1 text-xs sm:text-sm text-bone/90 leading-relaxed">
-                  Pesanan <strong>Adit (Bangunan)</strong> &amp; <strong>bojone adit (bangunan)</strong> dapat dikirim bersama dalam satu paket.
-                </p>
-                <label class="mt-2.5 flex items-start gap-2.5 p-2.5 rounded-lg bg-void/70 border border-amberGold/30 cursor-pointer select-none">
-                  <input id="input-gabung-paket" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-[#C8923E] cursor-pointer shrink-0" />
-                  <span class="text-xs sm:text-sm font-medium text-bone leading-snug">
-                    Gabung pengiriman paket dengan pasangan (Adit / Istri) ke satu alamat
-                  </span>
-                </label>
-              </div>
             </div>
           </div>
 
@@ -1080,9 +1055,55 @@
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-                <span>Lacak Paket (CekResi)</span>
+                <span>Lacak via CekResi</span>
               </a>
             </div>
+          </div>
+
+          <!-- Riwayat Perjalanan Paket Live (Biteship API) -->
+          <div id="ship-tracking-section" class="hidden mt-5 rounded-xl bg-obsidian/95 border border-bronzeBorder p-4 sm:p-5 text-left">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-bronzeBorder">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-bronze font-semibold">
+                  RIWAYAT PERJALANAN PAKET
+                </span>
+                <span id="ship-track-status-pill" class="hidden px-2 py-0.5 rounded border font-mono text-[10px] font-bold uppercase tracking-wider"></span>
+              </div>
+              <button
+                id="btn-refresh-tracking"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stoneSurface border border-bronze/40 hover:border-bronze text-[11px] font-semibold text-bone transition disabled:opacity-50 cursor-pointer"
+              >
+                <svg id="spinner-tracking" class="hidden w-3.5 h-3.5 animate-spin text-bronze" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <svg id="icon-tracking-refresh" class="w-3.5 h-3.5 text-bronze" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Update Posisi</span>
+              </button>
+            </div>
+
+            <!-- Loading State -->
+            <div id="ship-track-loading" class="hidden py-6 text-center">
+              <div class="inline-flex items-center gap-2 text-xs text-mutedStone">
+                <svg class="w-4 h-4 animate-spin text-bronze" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Mengambil data perjalanan paket dari ekspedisi...</span>
+              </div>
+            </div>
+
+            <!-- Error / Fallback State -->
+            <div id="ship-track-error" class="hidden mt-3 rounded-lg bg-stoneSurface/80 border border-bronzeBorder p-3.5 text-xs text-mutedStone leading-relaxed"></div>
+
+            <!-- Timeline List -->
+            <ol id="ship-track-timeline" class="hidden mt-4 relative border-l border-bronze/35 ml-2 space-y-4"></ol>
+
+            <!-- Meta Info Cache -->
+            <p id="ship-track-meta" class="hidden mt-4 pt-3 border-t border-bronzeBorder font-mono text-[10px] text-mutedStone"></p>
           </div>
         </div>
       </section>
@@ -1156,14 +1177,14 @@
      */
     const CONFIG = {
       // WAJIB diisi dengan URL Web App Google Apps Script (hasil Deploy).
-      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbyIHvNmlE6vj2-bkMtWN-3WlkRWgE9x8qEwav7MTSrEZl0u7jspgFfnyzXG5FxTCc-b/exec",
+      APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwR8vkG48s-zuCv7cF2ibl1pu-M2vajaCMOoKB2UH357_qiHAdEMWh-FkrjKDoMg0kk/exec",
 
       // Aset gambar opsional (misal: "./poster.png", "./depan 1 (2).jpeg", "./desaign depan.png", "./stiker cutting.png")
       ASSETS: {
-        posterBg: "./poster.jpg",
+        posterBg: "./poster.webp",
         logoHeader: "",
         artworkPreview: "./design_depan.jpg",
-        emblemStamp: "./logo_akar.png"
+        emblemStamp: "./logo_akar.avif"
       },
 
       // Kontak Admin Instagram (Direct Message)
@@ -1254,7 +1275,8 @@
       // Upload gambar terkompresi
       compressedProof: null, // { base64, mimeType, fileName, originalBytes, compressedBytes, dataUrl }
       activeQrisUrl: "",
-      busy: false
+      busy: false,
+      trackingBusy: false
     };
 
     // =========================================================================
@@ -1302,12 +1324,11 @@
       buyerNama: document.getElementById("buyer-nama"),
       buyerWaMaskedRow: document.getElementById("buyer-wa-masked-row"),
       buyerWaMasked: document.getElementById("buyer-wa-masked"),
+      buyerOrderLabel: document.getElementById("buyer-order-label"),
       buyerUkuran: document.getElementById("buyer-ukuran"),
       progressTracker: document.getElementById("progress-tracker"),
 
       panelBelumIsi: document.getElementById("panel-belum-isi"),
-      coupleMergeBanner: document.getElementById("couple-merge-banner"),
-      inputGabungPaket: document.getElementById("input-gabung-paket"),
       formAddress: document.getElementById("form-address"),
       addrNamaPenerima: document.getElementById("addr-nama-penerima"),
       addrWa: document.getElementById("addr-wa"),
@@ -1371,6 +1392,15 @@
       shipNoteText: document.getElementById("ship-note-text"),
       btnCopyResi: document.getElementById("btn-copy-resi"),
       btnTrackResi: document.getElementById("btn-track-resi"),
+      shipTrackingSection: document.getElementById("ship-tracking-section"),
+      shipTrackStatusPill: document.getElementById("ship-track-status-pill"),
+      btnRefreshTracking: document.getElementById("btn-refresh-tracking"),
+      spinnerTracking: document.getElementById("spinner-tracking"),
+      iconTrackingRefresh: document.getElementById("icon-tracking-refresh"),
+      shipTrackLoading: document.getElementById("ship-track-loading"),
+      shipTrackError: document.getElementById("ship-track-error"),
+      shipTrackTimeline: document.getElementById("ship-track-timeline"),
+      shipTrackMeta: document.getElementById("ship-track-meta"),
 
       adminIgButtons: document.getElementById("admin-ig-buttons"),
 
@@ -1511,6 +1541,24 @@
       return await res.json();
     }
 
+    async function apiTrackShipment() {
+      if (IS_SIM_MODE) throw new Error("APPS_SCRIPT_URL belum diisi.");
+
+      const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "track_shipment",
+          authMethod: state.auth.method,
+          kodeUnik: state.auth.kodeUnik || "",
+          id: state.buyer.id,
+          wa4Digit: state.auth.wa4Digit || ""
+        })
+      });
+      if (!res.ok) throw new Error("Server merespons HTTP " + res.status);
+      return await res.json();
+    }
+
     // =========================================================================
     // 6. KOMPRESI GAMBAR CLIENT-SIDE (<canvas> MAX 1200PX, JPEG 0.78)
     // =========================================================================
@@ -1633,30 +1681,60 @@
         .join("");
     }
 
-    // Rincian pesanan di kartu pemesan: satu item = teks besar; banyak item = daftar per baris + total pcs
+    // Rincian pesanan di kartu pemesan: 1 pcs = teks besar; >1 item atau qty>1 = daftar baris rapi anti-patah
     function renderBuyerOrder(buyer) {
       const box = el.buyerUkuran;
-      const items = Array.isArray(buyer.items) ? buyer.items : [];
-      const multi = items.length > 1;
+      const labelEl = el.buyerOrderLabel;
+      let items = Array.isArray(buyer.items) ? buyer.items : [];
+
+      // Fallback parsing jika buyer.items kosong tetapi buyer.ukuran berisi daftar dipisah koma
+      if (items.length === 0 && buyer.ukuran) {
+        items = String(buyer.ukuran)
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+          .map((part) => {
+            const m = part.match(/^(\d+)\s*[xX]\s+(.+)$/);
+            const qty = m ? Math.max(1, parseInt(m[1], 10) || 1) : 1;
+            const text = m ? m[2].trim() : part;
+            const lastSpace = text.lastIndexOf(" ");
+            if (lastSpace > 0) {
+              return { ukuran: text.slice(0, lastSpace), lengan: text.slice(lastSpace + 1), qty };
+            }
+            return { ukuran: text, lengan: "", qty };
+          });
+      }
+
+      const totalPcs = Number(buyer.totalPcs) || items.reduce((sum, it) => sum + (Number(it.qty) || 1), 0);
+      const isSingleOne = items.length <= 1 && totalPcs <= 1;
+
       box.textContent = "";
-      box.classList.toggle("text-lg", !multi);
-      box.classList.toggle("sm:text-xl", !multi);
-      box.classList.toggle("text-sm", multi);
-      box.classList.toggle("sm:text-base", multi);
-      if (!multi) {
-        box.textContent = buyer.ukuran || "";
+      if (isSingleOne) {
+        if (labelEl) labelEl.textContent = "Ukuran Baju PO";
+        box.className = "mt-1 font-mono text-lg sm:text-xl font-bold text-bone tracking-wider whitespace-nowrap";
+        box.textContent = items.length === 1
+          ? [items[0].ukuran, items[0].lengan].filter(Boolean).join(" ")
+          : (buyer.ukuran || "-");
         return;
       }
+
+      if (labelEl) labelEl.textContent = "Pesanan Baju PO (" + totalPcs + " pcs)";
+      box.className = "mt-2 flex flex-col items-start sm:items-end gap-1.5";
       items.forEach((it) => {
-        const line = document.createElement("span");
-        line.className = "block";
-        line.textContent = (it.qty > 1 ? it.qty + "\u00D7 " : "") + it.ukuran + " " + it.lengan;
-        box.appendChild(line);
+        const row = document.createElement("div");
+        row.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stoneSurface border border-bronze/35 font-mono text-xs sm:text-sm font-bold text-bone whitespace-nowrap";
+
+        const qtyBadge = document.createElement("span");
+        qtyBadge.className = "text-amberGold";
+        qtyBadge.textContent = (Number(it.qty) || 1) + "\u00D7";
+
+        const sizeText = document.createElement("span");
+        sizeText.textContent = [it.ukuran, it.lengan].filter(Boolean).join(" ");
+
+        row.appendChild(qtyBadge);
+        row.appendChild(sizeText);
+        box.appendChild(row);
       });
-      const total = document.createElement("span");
-      total.className = "block mt-1 pt-1 border-t border-bronzeBorder text-[11px] font-normal text-mutedStone";
-      total.textContent = "Total " + (Number(buyer.totalPcs) || items.reduce((a, b) => a + b.qty, 0)) + " pcs";
-      box.appendChild(total);
     }
 
     // Rincian tagihan per item (hanya jika pesanan lebih dari satu item)
@@ -1810,11 +1888,6 @@
       el.formAddress.reset();
       clearAddressErrors();
 
-      // Banner khusus Adit & Bojone Adit (LJ-06 & LJ-07)
-      const isAditCouple = buyer.id === "LJ-06" || buyer.id === "LJ-07";
-      el.coupleMergeBanner.classList.toggle("hidden", !isAditCouple);
-      el.inputGabungPaket.checked = false;
-
       // Auto-fill Kota / Kabupaten (kecuali Pak Idris, Adit, bojone adit, dan Gendut)
       const skipKotaIds = ["JTG-15", "LJ-02", "LJ-06", "LJ-07"];
       if (!skipKotaIds.includes(buyer.id) && buyer.kotaAsal) {
@@ -1925,6 +1998,11 @@
           el.shipNoteWrap.classList.add("hidden");
         }
         el.panelDikirim.classList.remove("hidden");
+        if (buyer.biteshipEnabled && resi && resi !== "-") {
+          loadShipmentTracking(false);
+        } else {
+          el.shipTrackingSection.classList.add("hidden");
+        }
       }
     }
 
@@ -2158,7 +2236,7 @@
           kota,
           provinsi,
           kodePos,
-          gabungPaket: el.inputGabungPaket.checked,
+          gabungPaket: false,
           catatan: el.addrCatatan.value.trim()
         });
 
@@ -2254,6 +2332,116 @@
         }
       } catch (err) {
         showToast("Gagal memperbarui status. Coba lagi nanti.", "error");
+      }
+    }
+
+    function renderTrackingTimeline(tracking) {
+      const st = String(tracking.status || "").toLowerCase();
+      const isDelivered = st === "delivered";
+      const isProblem = st === "on_hold" || st === "rejected" || st === "returned" || st === "cancelled" || st === "disposed";
+
+      el.shipTrackStatusPill.textContent = tracking.statusLabel || "Dalam Proses";
+      el.shipTrackStatusPill.className =
+        "px-2 py-0.5 rounded border font-mono text-[10px] font-bold uppercase tracking-wider " +
+        (isDelivered
+          ? "bg-moss/25 border-moss/60 text-[#B4F0C0]"
+          : isProblem
+            ? "bg-crimson/20 border-crimson/55 text-[#F6B4B4]"
+            : "bg-amberGold/15 border-amberGold/45 text-amberGold");
+      el.shipTrackStatusPill.classList.remove("hidden");
+
+      const hist = Array.isArray(tracking.history) ? tracking.history : [];
+      el.shipTrackTimeline.textContent = "";
+
+      if (hist.length === 0) {
+        el.shipTrackTimeline.classList.add("hidden");
+        el.shipTrackError.textContent = "Resi sudah terdaftar di ekspedisi, tetapi riwayat perjalanan paket belum diperbarui. Coba cek lagi beberapa saat nanti.";
+        el.shipTrackError.classList.remove("hidden");
+      } else {
+        el.shipTrackError.classList.add("hidden");
+        hist.forEach((item, idx) => {
+          const isLatest = idx === 0;
+          const li = document.createElement("li");
+          li.className = "ml-4 relative";
+
+          const dot = document.createElement("span");
+          dot.className =
+            "absolute -left-[21px] top-1.5 w-2.5 h-2.5 rounded-full border " +
+            (isLatest
+              ? (isDelivered
+                  ? "bg-moss border-[#B4F0C0] shadow-glow-moss"
+                  : "bg-amberGold border-[#F4D6A8] shadow-glow-amber")
+              : "bg-stoneSurface border-bronze/60");
+
+          const timeEl = document.createElement("p");
+          timeEl.className = "font-mono text-[10px] sm:text-[11px] " + (isLatest ? "text-bronze font-semibold" : "text-mutedStone");
+          timeEl.textContent = item.updatedAt || "-";
+
+          const noteEl = document.createElement("p");
+          noteEl.className = "mt-0.5 text-xs sm:text-sm leading-relaxed " + (isLatest ? "text-bone font-semibold" : "text-bone/80");
+          noteEl.textContent = item.note || item.statusLabel || "-";
+
+          li.appendChild(dot);
+          li.appendChild(timeEl);
+          li.appendChild(noteEl);
+          el.shipTrackTimeline.appendChild(li);
+        });
+        el.shipTrackTimeline.classList.remove("hidden");
+      }
+
+      const cacheNote = tracking.fromCache ? " (data tersimpan, diperbarui otomatis tiap 20 menit)" : "";
+      el.shipTrackMeta.textContent = "Terakhir dicek: " + (tracking.cachedAt || "-") + cacheNote;
+      el.shipTrackMeta.classList.remove("hidden");
+    }
+
+    async function loadShipmentTracking(manualTrigger = false) {
+      if (!state.auth || !state.buyer || state.buyer.status !== "DIKIRIM" || state.trackingBusy) return;
+      if (!state.buyer.noResi || state.buyer.noResi === "-") {
+        el.shipTrackingSection.classList.add("hidden");
+        return;
+      }
+
+      el.shipTrackingSection.classList.remove("hidden");
+      state.trackingBusy = true;
+      el.btnRefreshTracking.disabled = true;
+      el.spinnerTracking.classList.remove("hidden");
+      el.iconTrackingRefresh.classList.add("hidden");
+      el.shipTrackLoading.classList.remove("hidden");
+      el.shipTrackError.classList.add("hidden");
+      if (!manualTrigger) {
+        el.shipTrackTimeline.classList.add("hidden");
+        el.shipTrackMeta.classList.add("hidden");
+        el.shipTrackStatusPill.classList.add("hidden");
+      }
+
+      try {
+        const res = await apiTrackShipment();
+        if (res && res.ok && res.tracking) {
+          renderTrackingTimeline(res.tracking);
+          if (manualTrigger) {
+            showToast(res.tracking.fromCache ? "Menampilkan posisi terbaru (cache 20 menit)." : "Posisi paket berhasil diperbarui!", "success");
+          }
+        } else {
+          el.shipTrackTimeline.classList.add("hidden");
+          el.shipTrackMeta.classList.add("hidden");
+          el.shipTrackStatusPill.classList.add("hidden");
+          el.shipTrackError.textContent = (res && res.message) || "Data pelacakan belum tersedia. Silakan gunakan tombol Lacak via CekResi di atas.";
+          el.shipTrackError.classList.remove("hidden");
+          if (manualTrigger) showToast("Belum ada pembaruan dari ekspedisi.", "warning");
+        }
+      } catch (err) {
+        console.error(err);
+        el.shipTrackTimeline.classList.add("hidden");
+        el.shipTrackMeta.classList.add("hidden");
+        el.shipTrackError.textContent = "Gagal mengambil data pelacakan langsung. Silakan coba lagi atau gunakan tombol Lacak via CekResi di atas.";
+        el.shipTrackError.classList.remove("hidden");
+        if (manualTrigger) showToast("Gangguan jaringan saat melacak paket.", "error");
+      } finally {
+        state.trackingBusy = false;
+        el.btnRefreshTracking.disabled = false;
+        el.spinnerTracking.classList.add("hidden");
+        el.iconTrackingRefresh.classList.remove("hidden");
+        el.shipTrackLoading.classList.add("hidden");
       }
     }
 
@@ -2497,6 +2685,7 @@
           showToast("Nomor resi " + resi + " berhasil disalin!", "success");
         }
       });
+      el.btnRefreshTracking.addEventListener("click", () => loadShipmentTracking(true));
     }
 
     // =========================================================================
